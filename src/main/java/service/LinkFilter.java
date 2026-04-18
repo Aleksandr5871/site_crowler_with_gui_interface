@@ -33,13 +33,20 @@ public class LinkFilter {
             URI linkUri = URI.create(link);
             URI rootUri = URI.create(root);
 
-            if (!linkUri.getHost().equals(rootUri.getHost())) {
+            String linkHost = linkUri.getHost();
+            String rootHost = rootUri.getHost();
+
+            if (linkHost == null || rootHost == null) {
                 return false;
             }
 
+            if (!linkHost.equalsIgnoreCase(rootHost)) {
+                return false;
+            }
+
+            return true;
         } catch (IllegalArgumentException e) {
             return false;
         }
-        return true;
     }
 }
